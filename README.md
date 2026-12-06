@@ -100,6 +100,4 @@ Admin (admin only)
 
 Forgot/reset password, candidate profile page, and mark-as-read for notifications.
 
-## Credits
 
-Built with help from Claude (AI) for code guidance and frontend. Libraries used: React, Express, Mongoose, multer, bcryptjs, jsonwebtoken, axios, react-router-dom.
