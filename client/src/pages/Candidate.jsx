@@ -11,20 +11,30 @@ export default function Candidate() {
   }, []);
 
   return (
-    <div>
-      <h2>My Dashboard</h2>
-      <h3>My applications</h3>
-      {apps.length === 0 && <p>You haven't applied yet.</p>}
-      {apps.map((a) => (
-        <div key={a._id} style={{ border: '1px solid #ccc', padding: 10, marginBottom: 8 }}>
-          <b>{a.jobId?.title}</b> · {a.jobId?.location} — <i>{a.status}</i>
-        </div>
-      ))}
-      <h3>Notifications</h3>
-      {notes.length === 0 && <p>No notifications.</p>}
-      {notes.map((n) => (
-        <p key={n._id}>🔔 {n.message}</p>
-      ))}
+    <div className="dash">
+      <h2 className="dash-title">My Dashboard</h2>
+
+      <section className="dash-main">
+        <h3>My applications ({apps.length})</h3>
+        {apps.length === 0 && <p>You haven't applied yet.</p>}
+        {apps.map((a) => (
+          <div key={a._id} className="panel">
+            <div>
+              <b>{a.jobId?.title}</b>
+              <div className="muted">{a.jobId?.location}</div>
+            </div>
+            <span className={`badge badge-${a.status}`}>{a.status}</span>
+          </div>
+        ))}
+      </section>
+
+      <aside className="dash-side">
+        <h3>Notifications ({notes.length})</h3>
+        {notes.length === 0 && <p>No notifications.</p>}
+        {notes.map((n) => (
+          <div key={n._id} className="panel note">🔔 {n.message}</div>
+        ))}
+      </aside>
     </div>
   );
 }

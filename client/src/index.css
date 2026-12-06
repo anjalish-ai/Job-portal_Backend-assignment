@@ -129,3 +129,60 @@ i { color: #7c3aed; font-weight: 600; }
   th, td { padding: 12px 14px !important; }
   div[style*='border: 1px solid #ccc'] { padding: 20px !important; }
 }
+
+@media (min-width: 900px) {
+  /* login and register: centered card */
+  #root > div > form {
+    max-width: 520px !important;
+    margin: 48px auto !important;
+    padding: 32px;
+  }
+
+  /* employer dashboard: two forms side by side */
+  #root > div > div:has(> form + form) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  #root > div > div:has(> form + form) > * { grid-column: 1 / -1; margin-top: 0; }
+  #root > div > div:has(> form + form) > form {
+    grid-column: auto;
+    max-width: none !important;
+    margin-top: 0 !important;
+  }
+}
+
+.dash { display: grid; grid-template-columns: 1fr; gap: 8px 28px; }
+.dash-title { grid-column: 1 / -1; justify-self: start; }
+.panel {
+  background: #fff;
+  border: 1px solid #ddd6fe;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.panel.note { display: block; }
+.muted { color: #6b7280; font-size: 14px; }
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.badge-applied { background: #e0e7ff; color: #3730a3; }
+.badge-shortlisted { background: #dcfce7; color: #166534; }
+.badge-interview { background: #fef3c7; color: #92400e; }
+.badge-rejected { background: #fee2e2; color: #991b1b; }
+
+@media (min-width: 900px) {
+  .dash { grid-template-columns: 2fr 1fr; align-items: start; }
+}
