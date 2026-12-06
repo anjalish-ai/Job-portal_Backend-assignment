@@ -3,7 +3,7 @@
 A full-stack MERN web app connecting candidates with employers. Employers publish jobs and internships and manage applicants. Candidates search, apply with a PDF resume and track their application status.
 
 - Live site: https://job-portalbackend-assignment-client.vercel.app
-- Backend API: https://job-portal-backend-assignment.onrender.com/api
+- Backend API: https://job-portal-backend-assignment.onrender.com/api/jobs
 - Note: the backend is on a free plan, so the first request can take about 50 seconds.
 
 ## Features
