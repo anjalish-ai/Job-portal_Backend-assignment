@@ -9,10 +9,11 @@ A full-stack MERN web app connecting candidates with employers. Employers publis
 ## Features
 
 - Register, login and logout with bcrypt password hashing and JWT
-- Role-based access (candidate and employer), enforced on the backend
+- Role-based access (candidate, employer and admin), enforced on the backend
 - Employer: company profile, create, view and delete jobs, view applicants and resumes, set status (shortlisted, interview, rejected)
 - Candidate: search and filter jobs, apply once per job with a PDF resume and cover note, track applications
 - Notifications to the candidate when the status changes
+- Admin: platform counts, list and delete users, list and remove jobs
 - Validation, duplicate-application protection, loading and empty states, pagination
 
 ## Tech stack
@@ -35,9 +36,10 @@ A full-stack MERN web app connecting candidates with employers. Employers publis
 
         cd server
         npm install
-        npm run dev   (or: npx nodemon index.js)
-
+        npx nodemon index.js
    Create `server/.env` with these names:
+
+      Create the admin account once with: node createAdmin.js admin@example.com Admin@1234
 
         PORT=5050
         MONGO_URI=your_mongodb_atlas_connection_string
@@ -84,15 +86,19 @@ Applications (login required)
 - PATCH /api/applications/:id/status (job owner)
 - GET /api/applications/:id/resume (applicant or job owner)
 - GET /api/applications/notifications
+Admin (admin only)
+- GET /api/admin/stats, /api/admin/users, /api/admin/jobs
+- DELETE /api/admin/users/:id, /api/admin/jobs/:id
 
 ## Demo accounts
 
 - Employer: employer@example.com / Demo@1234
-- - Candidate: candidate@example.com / Demo@1234
+- Candidate: candidate@example.com / Demo@1234
+- Admin: admin@example.com / Admin@1234
 
 ## Not implemented yet
 
-Admin dashboard, forgot/reset password, candidate profile page, and mark-as-read for notifications.
+Forgot/reset password, candidate profile page, and mark-as-read for notifications.
 
 ## Credits
 
