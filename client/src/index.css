@@ -115,3 +115,17 @@ i { color: #7c3aed; font-weight: 600; }
   table { display: block; overflow-x: auto; }
   form { max-width: 100% !important; }
 }
+
+@media (min-width: 900px) {
+  #root > div { max-width: 1240px !important; padding: 28px 32px !important; }
+  body { font-size: 17px; }
+  nav { padding: 16px 24px; }
+  nav a, nav span { font-size: 17px; }
+  form { max-width: 720px !important; padding: 26px; }
+  input, select, textarea { padding: 12px 14px; font-size: 16px; }
+  button { padding: 11px 20px; font-size: 16px; }
+  h2 { font-size: 34px; }
+  table { font-size: 16px; }
+  th, td { padding: 12px 14px !important; }
+  div[style*='border: 1px solid #ccc'] { padding: 20px !important; }
+}
