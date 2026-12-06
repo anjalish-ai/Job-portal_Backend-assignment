@@ -4,6 +4,7 @@ import Jobs from './pages/Jobs.jsx';
 import JobDetail from './pages/JobDetail.jsx';
 import Employer from './pages/Employer.jsx';
 import Candidate from './pages/Candidate.jsx';
+import Admin from './pages/Admin.jsx';
 
 export default function App() {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ export default function App() {
         <Link to="/">Home</Link>
         {user?.role === 'employer' && <Link to="/employer">Employer Dashboard</Link>}
         {user?.role === 'candidate' && <Link to="/dashboard">My Dashboard</Link>}
+        {user?.role === 'admin' && <Link to="/admin">Admin Dashboard</Link>}
         {user ? (
           <>
             <span>Hi, {user.name} ({user.role})</span>
@@ -38,6 +40,7 @@ export default function App() {
         <Route path="/jobs/:id" element={<JobDetail />} />
         <Route path="/employer" element={user?.role === 'employer' ? <Employer /> : <h2>Not allowed</h2>} />
         <Route path="/dashboard" element={user?.role === 'candidate' ? <Candidate /> : <h2>Not allowed</h2>} />
+        <Route path="/admin" element={user?.role === 'admin' ? <Admin /> : <h2>Not allowed</h2>} />
         <Route path="/login" element={<Auth mode="login" />} />
         <Route path="/register" element={<Auth mode="register" />} />
         <Route path="*" element={<h2>404 – Page not found</h2>} />

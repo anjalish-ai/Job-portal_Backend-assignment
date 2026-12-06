@@ -13,6 +13,7 @@ app.use('/api/company', require('./routes/companyRoutes'));
 app.use('/api/jobs', require('./routes/jobRoutes'));
 
 app.use('/api/applications', require('./routes/applicationRoutes'));
+app.use('/api/admin', require('./routes/adminRoutes'));
 
 app.use((err, req, res, next) => {
   const bad = ['ValidationError', 'CastError'].includes(err.name);
